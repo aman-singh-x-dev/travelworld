@@ -1,0 +1,19 @@
+{
+  "name": "travel-world",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Travel World — Editorial MERN travel discovery & booking platform powered by a single MongoDB Atlas M0 cloud account",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "seed": "npm --prefix server run seed",
+    "make-admin": "npm --prefix server run make-admin --",
+    "benchmark": "npm --prefix server run benchmark",
+    "test": "npm --prefix server test"
+  }
+}

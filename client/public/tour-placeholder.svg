@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F3EFE7" />
+  <rect x="24" y="24" width="752" height="552" stroke="#E4DDD0" stroke-width="1.5" />
+  <path d="M120 440L290 270L410 390L530 250L680 440H120Z" fill="#E4DDD0" />
+  <circle cx="565" cy="185" r="34" fill="#CFC5B4" />
+  <text
+    x="400"
+    y="505"
+    text-anchor="middle"
+    fill="#5C574F"
+    font-family="IBM Plex Mono, monospace"
+    font-size="14"
+    letter-spacing="2.5"
+  >
+    TRAVEL WORLD ARCHIVE
+  </text>
+</svg>

@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+client/dist/
+*.log
+*.zip
+DISHA_IEEE_Paper_v2.pdf
+Travel world.pptx
+Travel_World_IEEE_Paper.pdf
+Travel_World_Research_Paper.pdf

@@ -1,0 +1,408 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #FBF9F5;
+  --bg-surface: #F3EFE7;
+  --bg-elevated: #FFFFFF;
+  --bg-header: rgba(251, 249, 245, 0.96);
+  --ink-primary: #15201B;
+  --ink-secondary: #4E5A53;
+  --ink-tertiary: #7A857E;
+  --accent-primary: #B8502C;
+  --accent-hover: #9A3F20;
+  --accent-pine: #244A3D;
+  --border-hairline: #E4DDD0;
+  --border-strong: #CFC5B4;
+  --status-success-bg: #EAF2EE;
+  --status-success-ink: #244A3D;
+  --status-warn-bg: #FBF3E4;
+  --status-warn-ink: #8C5A16;
+  --status-error-bg: #FAECEC;
+  --status-error-ink: #9E2A2B;
+  --btn-dark-bg: #15201B;
+  --btn-dark-ink: #FBF9F5;
+  --skeleton-base: #EFEAE0;
+  --skeleton-sheen: rgba(251, 249, 245, 0.65);
+  --admin-header-bg: #18342A;
+  --admin-header-ink: #F3EFE7;
+  --admin-brass: #D4B475;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0D1411;
+  --bg-surface: #141F1A;
+  --bg-elevated: #1A2721;
+  --bg-header: rgba(13, 20, 17, 0.94);
+  --ink-primary: #F3EFE7;
+  --ink-secondary: #B5C0B9;
+  --ink-tertiary: #849189;
+  --accent-primary: #D86E48;
+  --accent-hover: #E5805B;
+  --accent-pine: #5E9E82;
+  --border-hairline: #25362E;
+  --border-strong: #354B40;
+  --status-success-bg: #173026;
+  --status-success-ink: #7AC4A4;
+  --status-warn-bg: #2D2415;
+  --status-warn-ink: #E6B86A;
+  --status-error-bg: #331B1C;
+  --status-error-ink: #F08A8B;
+  --btn-dark-bg: #F3EFE7;
+  --btn-dark-ink: #0D1411;
+  --skeleton-base: #18241E;
+  --skeleton-sheen: rgba(243, 239, 231, 0.08);
+  --admin-header-bg: #10241D;
+  --admin-header-ink: #F3EFE7;
+  --admin-brass: #D4B475;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  h1, h2 {
+    font-family: 'Newsreader', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-family: 'Newsreader', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-ui {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-label {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: 0.06em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 1. hero-editorial-entrance */
+@keyframes twFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twPhotoSettle {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-editorial-entrance {
+  animation: twFadeUp 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-stagger-1 {
+  animation: twFadeUp 550ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+.hero-stagger-2 {
+  animation: twFadeUp 550ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.hero-photo-settle {
+  animation: twPhotoSettle 550ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+/* 2. staggered-card-reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(min(var(--idx, 0), 5) * 55ms);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 3. photo-ken-burns-hover */
+.photo-ken-burns-hover {
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .photo-ken-burns-hover,
+.group:focus-visible .photo-ken-burns-hover {
+  transform: scale(1.035);
+  will-change: transform;
+}
+
+/* 4. sticky-header-glass */
+.sticky-header-glass {
+  background-color: var(--bg-header);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 220ms ease-out,
+    border-color 220ms ease-out,
+    backdrop-filter 220ms ease-out;
+}
+
+.sticky-header-glass.header-scrolled {
+  background-color: var(--bg-header);
+  border-bottom-color: var(--border-hairline);
+  backdrop-filter: blur(8px);
+}
+
+/* 5. filter-tab-indicator */
+.filter-tab-indicator {
+  position: relative;
+  color: var(--ink-secondary);
+  transition: color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filter-tab-indicator::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filter-tab-indicator:hover {
+  color: var(--ink-primary);
+}
+
+.filter-tab-indicator.is-active {
+  color: var(--ink-primary);
+}
+
+.filter-tab-indicator.is-active::after {
+  transform: scaleX(1);
+}
+
+/* 6. booking-drawer-and-price-tick */
+@keyframes twDrawerSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes twDrawerSlideLeft {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes twBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes twPriceTick {
+  from {
+    opacity: 0.65;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drawer-backdrop-enter {
+  animation: twBackdropFade 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.drawer-sheet-enter {
+  animation: twDrawerSlideUp 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.drawer-panel-enter {
+  animation: twDrawerSlideLeft 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.price-tick {
+  animation: twPriceTick 180ms ease-out both;
+}
+
+/* 7. editorial-skeleton-shimmer */
+@keyframes twShimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.editorial-skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--skeleton-base);
+}
+
+.editorial-skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--skeleton-sheen) 50%,
+    transparent 100%
+  );
+  animation: twShimmer 1400ms linear infinite;
+}
+
+/* 8. Pure-CSS Falling Leaves Overlay */
+@keyframes twLeafFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 40px), 620px, 0) rotate(var(--spin, 260deg));
+  }
+}
+
+@keyframes twLeafSway {
+  0%, 100% {
+    margin-left: 0px;
+  }
+  50% {
+    margin-left: var(--sway, 22px);
+  }
+}
+
+.tw-leaves-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tw-leaf {
+  position: absolute;
+  top: -32px;
+  will-change: transform, opacity;
+  animation:
+    twLeafFall var(--fall-dur, 11s) linear var(--delay, 0s) infinite,
+    twLeafSway var(--sway-dur, 4.2s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Accessibility & Print Safeguards */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .editorial-skeleton-shimmer::after {
+    animation: none !important;
+  }
+
+  .tw-leaves-layer {
+    display: none !important;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg-canvas: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #FFFFFF;
+    --ink-primary: #171614;
+    --ink-secondary: #5C574F;
+    --border-hairline: #E4DDD0;
+    --border-strong: #CFC5B4;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #171614 !important;
+  }
+}

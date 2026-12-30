@@ -1,5 +1,7 @@
 # Travel World
 
+**Live Demo:** [travelworld-5oxh.onrender.com](https://travelworld-5oxh.onrender.com) · **Repository:** [github.com/aman-singh-x-dev/travelworld](https://github.com/aman-singh-x-dev/travelworld)
+
 Editorial MERN travel discovery and booking application powered by a single free **MongoDB Atlas M0** cloud account (storing both application collections and lossless uploaded images up to 8 MB — zero credit card, zero local database install, and zero native C++ build tools), featuring Light/Dark themes, a Forest & Lake parallax hero with pure-CSS falling leaves, 24 curated INR (`₹`) destinations, and a dedicated `/admin` Operations Portal.
 
 ## 3-Step Client-PC Setup

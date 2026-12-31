@@ -65,3 +65,14 @@ Open `.env` and paste your Atlas connection string into `MONGO_URI`.
 * **Special Characters in Password:** If your Atlas database password contains characters like `@`, `#`, `:`, `/`, or `?`, URL-encode them in `MONGO_URI` (for example `@` -> `%40`).
 * **Campus / Corporate Wi-Fi Blocking `mongodb+srv://`:** Some restricted networks block DNS SRV lookups (`querySrv ETIMEOUT` or `ECONNREFUSED`). Switch temporarily to a mobile hotspot, or in Atlas **Connect -> Drivers** select an older Node driver version to copy the standard `mongodb://host1:27017,host2:27017,...` connection string instead of `mongodb+srv://`.
 * **Health Diagnostics:** If Atlas is unreachable at startup, the server stays running and exposes status hints at `GET /api/health` and in the UI diagnostic banner.
+
+---
+
+## Project Structure
+
+| Path | Responsibility |
+| :--- | :--- |
+| `client/` | React 18 + Vite + Tailwind CSS v4 frontend and 4-tab `/admin` Operations Portal |
+| `server/` | Express.js REST API, Mongoose models, JWT auth, Multer image uploads, and `node --test` suite |
+| `scripts/` | Setup, seeding, admin promotion, and live API/media benchmark scripts |
+| `render.yaml` | Production single-process Render deployment blueprint |

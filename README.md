@@ -76,3 +76,17 @@ Open `.env` and paste your Atlas connection string into `MONGO_URI`.
 | `server/` | Express.js REST API, Mongoose models, JWT auth, Multer image uploads, and `node --test` suite |
 | `scripts/` | Setup, seeding, admin promotion, and live API/media benchmark scripts |
 | `render.yaml` | Production single-process Render deployment blueprint |
+
+---
+
+## API Overview
+
+| Prefix | Purpose |
+| :--- | :--- |
+| `/api/health` | Runtime, uptime, Atlas connection status, and tour count |
+| `/api/auth` | Registration, login, and JWT session endpoints |
+| `/api/tours` | Tour catalog discovery, filtering, and detail routes |
+| `/api/bookings` | Authenticated booking creation and history management |
+| `/api/reviews` | Traveler reviews with per-user duplicate protection |
+| `/api/media` | Lossless image upload and retrieval backed by MongoDB Atlas |
+| `/api/admin` | Role-guarded operations routes powering the `/admin` portal |

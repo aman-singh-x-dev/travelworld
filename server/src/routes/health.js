@@ -19,6 +19,7 @@ router.get('/', async (_req, res) => {
   return res.status(db.connected ? 200 : 503).json({
     status: db.connected ? 'ok' : 'degraded',
     nodeVersion: process.version,
+    uptimeSeconds: Math.round(process.uptime()),
     db,
     storage: {
       provider: 'mongodb-atlas',
